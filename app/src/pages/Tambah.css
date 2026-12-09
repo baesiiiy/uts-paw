@@ -1,4 +1,4 @@
-.formulir {
+﻿.formulir {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -11,7 +11,8 @@
 }
 
 .formulir input,
-.formulir select {
+.formulir select,
+.formulir textarea {
   padding: 0.5rem 0.75rem;
   border: 1px solid #e7b7d8;
   border-radius: 6px;
@@ -20,7 +21,7 @@
 
 .formulir [role='alert'] {
   margin: 0;
-  color: #e5aed0;
+  color: #b91c1c;
   font-size: 0.9rem;
 }
 
@@ -34,6 +35,66 @@
   color: #0f0f0f;
   font: inherit;
   cursor: pointer;
+}
+
+.formulir button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ai-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.ai-aksi button {
+  margin-top: 0.25rem;
+}
+
+.ai-aksi .tombol-batal {
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+}
+
+.ai-status {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.kotak-ai {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding: 0.85rem;
+  border: 1px solid #e7b7d8;
+  border-radius: 8px;
+  background: #fdf2f8;
+}
+
+.label-ai {
+  align-self: flex-start;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #fce7f3;
+  border: 1px solid #f9a8d4;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.info-ai {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+}
+
+.peringatan-keyakinan {
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
 }
 
 @media (max-width: 480px) {
