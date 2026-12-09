@@ -1,7 +1,8 @@
-from fastapi import Depends, FastAPI, HTTPException, Query, status
+﻿from fastapi import Depends, FastAPI, HTTPException, Query, status
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
+from .ai_service import SaranKulinerIn, SaranKulinerOut, minta_saran_kuliner
 from .database import get_db
 from .models import Item, Kategori
 from .schemas import ItemCreate, ItemOut, ItemUpdate, KategoriOut
@@ -64,3 +65,7 @@ def hapus_item(item_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail='Item tidak ditemukan')
     db.delete(item)
     db.commit()
+
+@app.post('/ai/saran-kuliner', response_model=SaranKulinerOut)
+async def saran_kuliner(body: SaranKulinerIn):
+    return await minta_saran_kuliner(body.judul, body.catatan)
